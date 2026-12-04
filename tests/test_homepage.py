@@ -567,7 +567,7 @@ class HomepageTests(unittest.TestCase):
         about = re.sub(r"\s+([,.])", r"\1", about)
         for text in (
             "I am a Researcher at Tencent HY",
-            "working with Dr. Heng Wang in the Video World Foundation Model Team.",
+            "working with Dr. Heng Wang in the Visual Generation Team.",
             "Previously, I received my Ph.D. in Electronic Engineering from the Chinese University "
             "of Hong Kong, supervised by Prof. Yixuan Yuan.",
             "During my Ph.D., I have been fortunate to work with",
@@ -635,7 +635,7 @@ class HomepageTests(unittest.TestCase):
         self.assertEqual(len(education.descendants("img")), 2)
         experience = self.parser.ids["experience"]
         self.assertEqual(len(experience.descendants("li")), 2)
-        for text in ("Research Intern", "Tencent HY", "Video World Foundation Model Team", "3D Generation Team"):
+        for text in ("Research Intern", "Tencent HY", "Visual Generation Team", "3D Generation Team"):
             self.assertIn(text, experience.text())
         self.assertNotIn("Video World Model Team", experience.text())
 
