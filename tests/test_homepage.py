@@ -234,7 +234,6 @@ class HomepageTests(unittest.TestCase):
             "WorldMirror: Universal 3D World Reconstruction with Any-Prior Prompting",
             "MonoSplat: Generalizable 3D Gaussian Splatting from Monocular Depth Foundation Models",
             "Foundation Model-guided Gaussian Splatting for 4D Reconstruction of Deformable Tissues",
-            "U-KAN Makes Strong Backbone for Medical Image Segmentation and Generation",
         ]
         rendered = self.root.descendants("article", "publication-item")
         self.assertEqual(len(rendered), len(titles))
@@ -250,7 +249,6 @@ class HomepageTests(unittest.TestCase):
             ("International Conference on Machine Learning", "ICML", 2026),
             ("IEEE/CVF Conference on Computer Vision and Pattern Recognition", "CVPR", 2025),
             ("IEEE Transactions on Medical Imaging", "TMI", 2025),
-            ("AAAI Conference on Artificial Intelligence", "AAAI", 2025),
         ]
         publications = self.parser.ids["projects"].descendants("article")
         self.assertEqual(len(publications), len(expected))
@@ -535,7 +533,7 @@ class HomepageTests(unittest.TestCase):
             {
                 "Tencent-Hunyuan/HunyuanWorld-Mirror",
                 "CUHK-AIM-Group/MonoSplat",
-                "CUHK-AIM-Group/EndoGaussian", "CUHK-AIM-Group/U-KAN",
+                "CUHK-AIM-Group/EndoGaussian",
             },
         )
         self.assertTrue(all(isinstance(count, int) and count >= 0 for count in stars.values()))
@@ -552,7 +550,7 @@ class HomepageTests(unittest.TestCase):
             link for link in self.parser.ids["projects"].descendants("a", "resource-link")
             if link.attrs.get("href", "").startswith("https://github.com/")
         ]
-        self.assertEqual(len(code_links), 4)
+        self.assertEqual(len(code_links), 3)
         project_link = self.parser.ids["open-source"].descendants("a", "resource-link")[0]
         self.assertEqual(project_link.attrs.get("data-no-stars"), "true")
 
